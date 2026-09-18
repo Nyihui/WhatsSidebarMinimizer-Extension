@@ -112,7 +112,7 @@ function hideTooltip() {
 }
 
 function injectNativeHeaderToggleButton() {
-    const mePhoto = document.querySelector('[data-testid="navbar-item-me-tab-photo"]');
+    const mePhoto = document.querySelector('[data-testid="chatlist-header"] [data-testid="navbar-footer-section"] button:has(img)');
     if (!mePhoto) return false;
 
     const buttonWrapper = mePhoto.closest('span')?.parentElement;
@@ -237,16 +237,16 @@ function init() {
     // Global mouseover listener for chat list items and archived button when minimized
     document.addEventListener('mouseover', (e) => {
         if (!isMinimized || !document.documentElement.classList.contains('wa-chat-chats-selected')) return;
-        
+
         const target = e.target.closest('[data-testid*="list-item-"], button[data-testid="chatlist-panel-archived-button"]');
         if (!target) return;
-        
+
         const titleEl = target.querySelector('[data-testid="cell-frame-title"]');
         if (!titleEl) return;
-        
+
         const titleText = titleEl.textContent.trim();
         if (!titleText) return;
-        
+
         showTooltipForElement(target, titleText);
     });
 
@@ -254,11 +254,11 @@ function init() {
         if (!isMinimized || !document.documentElement.classList.contains('wa-chat-chats-selected')) return;
         const target = e.target.closest('[data-testid*="list-item-"], button[data-testid="chatlist-panel-archived-button"]');
         if (!target) return;
-        
+
         if (e.relatedTarget && e.relatedTarget.closest('[data-testid*="list-item-"], button[data-testid="chatlist-panel-archived-button"]') === target) {
             return;
         }
-        
+
         hideTooltip();
     });
 }
